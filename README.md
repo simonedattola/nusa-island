@@ -2,21 +2,46 @@
 
 Dynamic Island for Windows 11 — Electron + React 18 + TypeScript + Tailwind + Framer Motion + Lucide.
 
-## Run on Windows 11
+## Scripts in `package.json`
+
+| Script | What it does |
+|---|---|
+| `build:electron` | Compile `electron/` → `dist-electron/` (`tsc -p tsconfig.node.json`) |
+| `start:dev` | Vite + Electron (dev) |
+| `build:renderer` | Vite production build of the React UI |
+| `start` | Build electron main, then launch Electron |
+| `dev` | Vite only |
+| `typecheck` | TypeScript check |
+
+## Run on Windows 11 (PowerShell)
+
+**Important:** run these from the folder that contains `package.json` (same folder as `electron\` and `src\`).
+
+If you extracted the zip into `Desktop\Dynamic Island` and still have a nested `nusa-island` folder, either `cd` into that nested folder, or move its contents up so `package.json` is directly in `Dynamic Island`.
 
 ```powershell
-cd nusa-island
-npm install
-npm run build:electron
-npm run start:dev
+cd "C:\Users\Famiglia\Desktop\Dynamic Island"
+# If package.json is missing here, try:
+# cd "C:\Users\Famiglia\Desktop\Dynamic Island\nusa-island"
+
+Get-Content .\package.json | Select-String '"build:electron"|"start:dev"'
+npm.cmd run
+npm.cmd run build:electron
+npm.cmd run start:dev
 ```
 
-Production-ish local run (build renderer + electron, then launch):
+Optional (once per user) instead of always using `npm.cmd`:
 
 ```powershell
-npm run build:renderer
-npm run build:electron
-npm start
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Production-ish local run:
+
+```powershell
+npm.cmd run build:renderer
+npm.cmd run build:electron
+npm.cmd start
 ```
 
 ### Global shortcut
